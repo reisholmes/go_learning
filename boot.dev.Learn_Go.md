@@ -86,7 +86,9 @@ changing the total line
 total := float64(myInt) * myFloat64
 ```
 
-# Type Sizes
+# Types
+
+## Type Sizes
 
 Integers, uints, floats, and complex numbers all have type sizes.
 
@@ -101,6 +103,14 @@ Signed decimal numbers:
 
 Complex numbers (a complex number has a real and imaginary part):
 `complex 64 complex128`
+
+```go
+// Assign a type
+// const/var NAME type = value
+
+var myIntVar int = 2
+const myIntConst int = 3
+```
 
 If you don't have a specific performance need, of using less memory, then you
 can just use the "default" types:
@@ -133,9 +143,117 @@ Note that it doesn't "round up/down", it simply cuts off the decimal point. So
 in the example above it's 88. If the float was 88.86 and you converted it, it
 would still be 88.
 
+## Constants
+
+Constants are declared with the `const` keyword.
+They can't use the := short declaration syntax.
+
+```go
+const pi = 3.14159
+```
+
+Constants _can_ be primitive types like strings, integers, booleans and floats.
+They _cannot_ be more complex types like slices, maps and structs.
+
+Constants _must_ be known at compile time and _cannot_ be computed at run time.
+Typically constants are static values but the following is perfectly valid:
+
+```go
+const firstName = "Lane"
+const lastName = "Wagner"
+const fullName = firstName + " " + lastName
+```
+
+## Formatting strings
+
+`fmt.Printf()` - Prints a formatted string to standard out
+`fmt.Sprintf()` - Returns the formatted string
+
+`%v` variant prints any value in a default format. It's used as a catchall.
+
+```go
+s := fmt.Sprintf("I am %v years old", 10)
+// I am 10 years old
+
+s := fmt.Sprintf("I am %v years old", "way too many")
+// I am way too many years old
+```
+
+You can be more specific with formatting verbs:
+
+```go
+// Boolean
+s := fmt.Sprintf("I am real: %t", false)
+
+// String
+s := fmt.Sprintf("I am %s years old", "way too many")
+
+// Integer
+s := fmt.Sprintf("I am %d years old", 10)
+
+// Float
+s := fmt.Sprintf("I am %f years old", 10.253)
+// I am 10.523000 years old
+
+s := fmt.Sprintf("I am %.2f years old", 10.253)
+// I am 10.52 years old
+```
+
+You can print a _type_ in a string using `%T`
+
+```go
+func main() {
+ penniesPerText := float64(2)
+
+ // don't edit below this line
+ fmt.Printf("The type of penniesPerText is %T\n", penniesPerText)
+}
+
+// The type of penniesPerText is float64
+```
+
+## Runes
+
+In Go, strings are just sequences of bytes: they can hold arbitrary data.
+However, Go also has a special type, `rune`, which is an alias for `int32`. This
+means that a rune is a 32-bit integer, which is large enough to hold any
+Unicode code point.
+
+When you're working with strings, you need to be aware of the encoding
+(bytes -> representation). Go uses `UTF-8` encoding, which is a variable-length
+encoding.
+
+What Does This Mean?
+There are 2 main takeaways:
+
+When you need to work with individual characters in a string, you should use
+the rune type. It breaks strings up into their individual characters, which
+can be more than one byte long.
+We can include a wide variety of Unicode characters in our strings, such as
+emojis and Chinese characters, and Go will handle them just fine.
+
+```go
+func main() {
+ const name = "🐻"
+ fmt.Printf("constant 'name' byte length: %d\n", len(name))
+ fmt.Printf("constant 'name' rune length: %d\n", utf8.RuneCountInString(name))
+ fmt.Println("=====================================")
+ fmt.Printf("Hi %s, so good to have you back in the arcanum\n", name)
+}
+
+/*
+constant 'name' byte length: 4
+constant 'name' rune length: 1
+=====================================
+Hi 🐻, so good to have you back in the arcanum
+*/
+```
+
+# Conditionals
+
 # Comments
 
-Single line comments are performed with `\\` and multi-line comments are:
+Single line comments are performed with `//` and multi-line comments are:
 
 ```go
 /*
